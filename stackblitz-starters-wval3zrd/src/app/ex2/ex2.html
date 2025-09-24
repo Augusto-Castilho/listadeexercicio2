@@ -1,0 +1,38 @@
+<div class="cardPrincipal">
+  <h2>Lista de Compras</h2>
+
+  <div style="margin-bottom: 1rem">
+    <input
+      [(ngModel)]="nomeProduto"
+      class="inputPadrao"
+      type="text"
+      placeholder="Nome do produto"
+      style="margin-bottom: 0.5rem"
+    />
+    <input
+      [(ngModel)]="precoProduto"
+      class="inputPadrao"
+      type="number"
+      placeholder="Preço do produto"
+    />
+    <button class="botaoPadrao" (click)="adicionarProduto()">Adicionar Produto</button>
+  </div>
+
+  <div *ngIf="lista.length > 0">
+    <h3>Itens da lista:</h3>
+    <ul>
+      <li *ngFor="let item of lista; let i = index">
+        {{ item.nome }} - R$ {{ item.preco.toFixed(2) }}
+        <button (click)="removerProduto(i)">Remover</button>
+      </li>
+    </ul>
+
+    <p style="margin-top: 1rem; font-weight: bold;">
+      Valor Total: R$ {{ total.toFixed(2) }}
+    </p>
+  </div>
+
+  <div *ngIf="lista.length === 0">
+    Nenhum produto adicionado.
+  </div>
+</div>

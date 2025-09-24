@@ -1,0 +1,29 @@
+<div class="cardPrincipal">
+  <h2>Contador de Nomes</h2>
+
+  <div style="margin-bottom: 1rem">
+    <input
+      [(ngModel)]="nome"
+      class="inputPadrao"
+      type="text"
+      placeholder="Digite um nome"
+    />
+    <button class="botaoPadrao" (click)="adicionarNome()">Adicionar</button>
+  </div>
+
+  <div *ngIf="nomes.length > 0">
+    <h3>Nomes adicionados:</h3>
+    <ul>
+      <li *ngFor="let item of nomes; let i = index">
+        {{ item }}
+        <button (click)="removerNome(i)">Remover</button>
+      </li>
+    </ul>
+
+    <p style="margin-top: 1rem; font-weight: bold">
+      Total de nomes: {{ nomes.length }}
+    </p>
+  </div>
+
+  <div *ngIf="nomes.length === 0">Nenhum nome adicionado.</div>
+</div>
